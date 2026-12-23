@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEMPods AI | Human-Verified AI Training & STEM Data</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f172a;
+      --card: #ffffff;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #047857;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f8fafc; color: var(--text); line-height: 1.6; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav { background: var(--bg); padding: 18px 0; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 20; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { color: #fff; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { background: var(--accent); color: var(--bg); padding: 9px 18px; border-radius: 6px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
+
+    /* Hero */
+    header { background: radial-gradient(circle at top, #13213c 0%, var(--bg) 65%); color: #fff; padding: 84px 0 72px; text-align: center; }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.12); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+    header h1 { font-size: 44px; line-height: 1.15; margin-bottom: 20px; max-width: 860px; margin-left: auto; margin-right: auto; letter-spacing: -1px; }
+    header p { max-width: 700px; margin: 0 auto 32px; color: #cbd5e1; font-size: 18px; }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; background: var(--accent); color: var(--bg); padding: 14px 28px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 16px; cursor: pointer; border: none; transition: 0.2s; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid #475569; }
+    .btn-outline:hover { background: #1e293b; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 56px; padding-top: 32px; border-top: 1px solid #1e293b; }
+    .stat-num { font-size: 28px; font-weight: 800; color: #fff; }
+    .stat-label { font-size: 13px; color: #94a3b8; }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .sec-title { font-size: 32px; text-align: center; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .sec-sub { text-align: center; color: #475569; max-width: 650px; margin: 0 auto 40px; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03); }
+    .card-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #0284c7; margin-bottom: 8px; display: block; }
+    .card h3 { font-size: 19px; margin-bottom: 10px; }
+    .card p { font-size: 15px; color: #475569; }
+
+    /* Interactive Proof Tabs */
+    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { background: #e2e8f0; color: #1e293b; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .tab-btn.active { background: var(--surface); color: #fff; }
+    .proof-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; display: none; }
+    .proof-box.active { display: block; }
+    .proof-header { background: var(--surface); color: #fff; padding: 14px 24px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .proof-col { padding: 24px; }
+    .proof-col.bad { background: #fef2f2; border-right: 1px solid var(--border); }
+    .proof-col.good { background: #ecfdf5; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; margin-bottom: 10px; }
+    .tag-bad { background: #fee2e2; color: #b91c1c; }
+    .tag-good { background: #d1fae5; color: var(--success); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; color: #1e293b; line-height: 1.6; }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .step { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--surface); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; margin-bottom: 12px; }
+    .step h4 { font-size: 16px; margin-bottom: 6px; }
+    .step p { font-size: 14px; color: #475569; }
+
+    /* Trust Bar */
+    .trust-bar { background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 12px; padding: 30px; text-align: center; margin-top: 32px; }
+    .trust-bar h3 { font-size: 20px; margin-bottom: 8px; color: #0c4a6e; }
+    .trust-bar p { color: #0369a1; font-size: 15px; max-width: 740px; margin: 0 auto; }
+
+    /* Footer */
+    footer { background: var(--bg); color: #94a3b8; text-align: center; padding: 38px 0; font-size: 14px; }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(7, 13, 25, 0.78); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: #fff; border-radius: 14px; max-width: 520px; width: 100%; padding: 32px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .close-btn { position: absolute; top: 16px; right: 20px; font-size: 24px; cursor: pointer; color: #64748b; background: none; border: none; }
+    .modal h3 { font-size: 22px; margin-bottom: 6px; }
+    .modal p { font-size: 14px; color: #475569; margin-bottom: 18px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .note { font-size: 12px; color: #64748b; margin-top: 10px; text-align: center; }
+
+    @media (max-width: 680px) {
+      header h1 { font-size: 32px; }
+      .nav-links a { display: none; }
+      .proof-col.bad { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">STEM<span>Pods AI</span></div>
+      <div class="nav-links">
+        <a href="#services">AI Training</a>
+        <a href="#proof">Samples</a>
+        <a href="#workflow">How It Works</a>
+        <button class="nav-cta" onclick="openModal()">Request Free Pilot</button>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container">
+      <div class="badge">Human-in-the-Loop AI Training &amp; STEM Data Pods</div>
+      <h1>Train Smarter AI Models &amp; Verify STEM Data — in 24 Hours</h1>
+      <p>We provide AI labs, LLM startups, and EdTech companies with managed pods of verified Indian science graduates for RLHF, SFT prompt-response creation, and step-by-step Maths, Physics &amp; Chemistry verification.</p>
+      <div class="hero-actions">
+        <button class="btn" onclick="openModal()">Claim Your Free 20-Task Pilot</button>
+        <a href="#proof" class="btn btn-outline">View Live Samples</a>
+      </div>
+
+      <div class="stats">
+        <div>
+          <div class="stat-num">RLHF &amp; SFT</div>
+          <div class="stat-label">Domain-Trained Evaluators</div>
+        </div>
+        <div>
+          <div class="stat-num">24 Hrs</div>
+          <div class="stat-label">Typical Pilot Turnaround</div>
+        </div>
+        <div>
+          <div class="stat-num">2-Layer QA</div>
+          <div class="stat-label">Solve + Peer Review Check</div>
+        </div>
+        <div>
+          <div class="stat-num">NDA Ready</div>
+          <div class="stat-label">Strict Data Confidentiality</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="container" id="services">
+    <h2 class="sec-title">AI Training &amp; Verification Services</h2>
+    <p class="sec-sub">Built for startups that need reliable human judgment rather than generic crowd-sourced clicks.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="card-tag">LLM Post-Training</span>
+        <h3>RLHF &amp; Preference Ranking</h3>
+        <p>Side-by-side grading of AI model responses based on helpfulness, factual accuracy, tone, and logical reasoning — with concise written justifications.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Model Alignment</span>
+        <h3>SFT Data &amp; Golden Answers</h3>
+        <p>Writing clean, step-by-step Supervised Fine-Tuning (SFT) prompt-response pairs in Maths, Chemistry, Physics, and English/Hindi bilingual datasets.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Error Catching</span>
+        <h3>Hallucination Audit &amp; Red-Teaming</h3>
+        <p>Testing prompts designed to break your model, flagging subtle calculation or chemistry errors, and delivering LaTeX-ready corrected outputs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="proof">
+    <h2 class="sec-title">See the Quality Before You Pay</h2>
+    <p class="sec-sub">Switch tabs below to see how our pods handle both STEM fact-checking and AI preference ranking.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('rlhf', this)">AI Training (RLHF Ranking)</button>
+      <button class="tab-btn" onclick="showTab('stem', this)">STEM Verification (Chemistry)</button>
+    </div>
+
+    <!-- Tab 1: RLHF -->
+    <div class="proof-box active" id="tab-rlhf">
+      <div class="proof-header">
+        <span>Sample Task: LLM Reasoning Preference Grading</span>
+        <span>Deliverable: Ranking + Error Rubric</span>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-col bad">
+          <span class="tag tag-bad">MODEL A — Hallucinated Logic</span>
+          <div class="mono">
+            Prompt: A shopkeeper marks goods 40% above cost and gives a 25% discount. Find profit %.<br /><br />
+            Model A: "40% - 25% = 15% profit."<br /><br />
+            <em>Evaluator Flag:</em> Incorrect. Applies discount to cost price instead of marked price. Rating: 1/5.
+          </div>
+        </div>
+        <div class="proof-col good">
+          <span class="tag tag-good">MODEL B — Preferred (Golden Response)</span>
+          <div class="mono">
+            Let CP = 100. MP = 140.<br />
+            SP = 140 × (1 − 0.25) = 105.<br />
+            <strong>Profit = 5%</strong>.<br /><br />
+            <em>Evaluator Note:</em> Clear intermediate step, exact formula applied. Rating: 5/5. Selected as Preferred. ✓
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: STEM -->
+    <div class="proof-box" id="tab-stem">
+      <div class="proof-header">
+        <span>Sample Task: Stoichiometry &amp; LaTeX Formatting</span>
+        <span>Deliverable: Corrected Solution</span>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-col bad">
+          <span class="tag tag-bad">BEFORE: Unverified AI Output</span>
+          <div class="mono">
+            Q: Balance Fe + O₂ → Fe₂O₃ and state the limiting reagent if 2 mol Fe reacts with 2 mol O₂.<br /><br />
+            AI Output: "Balanced: Fe + O₂ → Fe₂O₃. Since both are 2 moles, either can be limiting." (Wrong stoichiometry &amp; unbalanced equation)
+          </div>
+        </div>
+        <div class="proof-col good">
+          <span class="tag tag-good">AFTER: Pod Verified &amp; Clean</span>
+          <div class="mono">
+            Balanced: 4Fe + 3O₂ → 2Fe₂O₃.<br />
+            O₂ required for 2 mol Fe = (3/4) × 2 = 1.5 mol.<br />
+            Available O₂ = 2 mol (excess).<br />
+            <strong>Limiting Reagent: Fe</strong> (yields 1 mol Fe₂O₃). ✓
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="workflow">
+    <h2 class="sec-title">Simple 4-Step Workflow</h2>
+    <p class="sec-sub">You stay focused on building your AI product. We manage the contributors, QA, and internal payouts.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Share Guidelines &amp; Pilot</h4>
+        <p>Send a Google Sheet, JSON/CSV, or 20–30 sample prompts with your grading rubric.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>24-Hour Free Turnaround</h4>
+        <p>Our pod completes, cross-checks, and returns your test batch within 24 hours at no cost.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Approve Quality &amp; Rate</h4>
+        <p>Only proceed if our accuracy matches your bar. Flexible per-task or monthly pod pricing.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Scale Seamlessly</h4>
+        <p>Pay one clean international invoice while our pod scales capacity to match your data pipeline.</p>
+      </div>
+    </div>
+
+    <div class="trust-bar">
+      <h3>Your Data &amp; Prompts Stay Strictly Confidential</h3>
+      <p>Every prompt set, model output, or rubric you share stays strictly inside our private pod workspace and is deleted upon request. We are happy to sign a mutual NDA before any paid engagement.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong>STEMPods AI</strong> — Managed AI Training &amp; STEM Verification Pods<br />
+      Direct Email: <a href="mailto:anandmundliya503@gmail.com">anandmundliya503@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- Pilot Modal -->
+  <div class="modal-overlay" id="pilotModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h3>Request Your Free 20-Task Pilot</h3>
+      <p>Paste a Google Sheet/Drive link or briefly describe your AI training or verification needs.</p>
+      <form id="pilotForm" onsubmit="submitPilot(event)">
+        <div class="field">
+          <label>Your Name &amp; Company</label>
+          <input type="text" id="pName" required placeholder="e.g. Alex, Nova AI" />
+        </div>
+        <div class="field">
+          <label>Work Email</label>
+          <input type="email" id="pEmail" required placeholder="alex@company.com" />
+        </div>
+        <div class="field">
+          <label>Service Needed</label>
+          <select id="pType">
+            <option>AI Training (RLHF &amp; Preference Ranking)</option>
+            <option>SFT Golden Prompt-Response Creation</option>
+            <option>STEM Verification (Maths / Physics / Chemistry)</option>
+            <option>Red-Teaming &amp; Hallucination Audit</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sample Link (Google Drive / Sheet) or Notes</label>
+          <textarea id="pLink" rows="3" placeholder="Paste link or briefly describe your 20–30 sample tasks..."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Send Pilot Request</button>
+        <div class="note">Strictly confidential. Zero obligation to buy.</div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.proof-box').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function openModal() { document.getElementById('pilotModal').classList.add('active'); }
+    function closeModal() { document.getElementById('pilotModal').classList.remove('active'); }
+    function submitPilot(e) {
+      e.preventDefault();
+      const name = document.getElementById('pName').value;
+      const email = document.getElementById('pEmail').value;
+      const type = document.getElementById('pType').value;
+      const link = document.getElementById('pLink').value;
+      const subject = encodeURIComponent(`Free Pilot Request: ${name} (${type})`);
+      const body = encodeURIComponent(`Name/Company: ${name}\nWork Email: ${email}\nService: ${type}\n\nSample Details / Link:\n${link}`);
+      window.location.href = `mailto:anandmundliya503@gmail.com?subject=${subject}&body=${body}`;
+      closeModal();
+    }
+  </script>
+
+</body>
+</html>
