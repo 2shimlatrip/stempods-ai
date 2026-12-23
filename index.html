@@ -310,7 +310,7 @@
     </div>
   </div>
 
-  <script>
+ <script>
     function showTab(id, btn) {
       document.querySelectorAll('.proof-box').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -319,16 +319,43 @@
     }
     function openModal() { document.getElementById('pilotModal').classList.add('active'); }
     function closeModal() { document.getElementById('pilotModal').classList.remove('active'); }
-    function submitPilot(e) {
+
+    async function submitPilot(e) {
       e.preventDefault();
-      const name = document.getElementById('pName').value;
-      const email = document.getElementById('pEmail').value;
-      const type = document.getElementById('pType').value;
-      const link = document.getElementById('pLink').value;
-      const subject = encodeURIComponent(`Free Pilot Request: ${name} (${type})`);
-      const body = encodeURIComponent(`Name/Company: ${name}\nWork Email: ${email}\nService: ${type}\n\nSample Details / Link:\n${link}`);
-      window.location.href = `mailto:anandmundliya503@gmail.com?subject=${subject}&body=${body}`;
-      closeModal();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerText;
+      btn.innerText = 'Sending...';
+      btn.disabled = true;
+
+      const payload = {
+        access_key: '4372fbb7-931b-4d92-8b2b-fa35e0768f06',
+        subject: `New STEMPods Pilot Request: ${document.getElementById('pName').value}`,
+        name: document.getElementById('pName').value,
+        email: document.getElementById('pEmail').value,
+        service: document.getElementById('pType').value,
+        message: document.getElementById('pLink').value
+      };
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Thank you! Your pilot request has been sent. We will reply within a few hours.');
+          e.target.reset();
+          closeModal();
+        } else {
+          alert('Could not send right now. Please email anandmundliya503@gmail.com directly.');
+        }
+      } catch (err) {
+        alert('Network error. Please email anandmundliya503@gmail.com directly.');
+      } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+      }
     }
   </script>
 
